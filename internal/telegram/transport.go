@@ -558,6 +558,10 @@ type setMyCommandsRequest struct {
 // this is a usability affordance and never an authorisation boundary. The check
 // that counts happens in Go, against the org's own roles.
 func (t *Transport) RegisterCommands(ctx context.Context, cmds []chat.Command) error {
+	if err := ValidateCommands(cmds); err != nil {
+		return err
+	}
+
 	all := make([]botCommand, 0, len(cmds))
 	admin := make([]botCommand, 0, len(cmds))
 	for _, c := range cmds {

@@ -527,6 +527,10 @@ type applicationCommandOption struct {
 // A bulk overwrite, so a command removed from the code disappears from the
 // guild rather than lingering as something a member can still invoke.
 func (d *Transport) RegisterCommands(ctx context.Context, cmds []chat.Command) error {
+	if err := ValidateCommands(cmds); err != nil {
+		return err
+	}
+
 	out := make([]applicationCommand, 0, len(cmds))
 	for _, c := range cmds {
 		entry := applicationCommand{
